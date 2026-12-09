@@ -1,0 +1,157 @@
+/* Dexta: palette taken from detechcoffee.vn
+ * Reference values: text #473729, primary #FF6A14, neutrals #F4F4F4 / #EDEDED / #DBDBDB, white.
+ * Paste into Appearance > Customize > Additional CSS. Delete this block to roll back.
+ *
+ * `html:root` (not `:root`) so these win over the page's own embedded style blocks,
+ * which load later in the document.
+ */
+
+/* 1. Blocksy palette */
+html:root {
+  --theme-palette-color-1: #473729; /* links, buttons */
+  --theme-palette-color-2: #FF6A14; /* accent, hovers */
+  --theme-palette-color-3: #473729; /* body text */
+  --theme-palette-color-4: #473729; /* headings */
+  --theme-palette-color-5: #EDEDED;
+  --theme-palette-color-6: #F4F4F4;
+  --theme-palette-color-7: #473729;
+  --theme-palette-color-8: #FFFFFF;
+  --theme-text-color: #473729;
+  --theme-headings-color: #473729;
+  --theme-link-initial-color: #473729;
+  --theme-link-hover-color: #FF6A14;
+  --theme-button-background-initial-color: #473729;
+  --theme-button-background-hover-color: #FF6A14;
+  --theme-border-color: #EDEDED;
+}
+
+/* 2. Variables from the embedded section styles on the homepage */
+html:root {
+  /* hero */
+  --hero-primary: #FF6A14;
+  --hero-primary-hover: #E5590A;
+  --hero-text-dark: #473729;
+  --hero-bg-dark: #473729;
+  /* solutions */
+  --sol-primary: #473729;
+  --sol-secondary: #FF6A14;
+  --sol-text-light: #F4F4F4;
+  --sol-desc: #473729;
+  --sol-bg-light: #F4F4F4;
+  --sol-card-bg: #FFFFFF;
+  /* process / why Dexta */
+  --dexta-primary: #473729;
+  --dexta-secondary: #FF6A14;
+  --dexta-tertiary: #473729;
+  --pastel-bg: #F4F4F4;
+  --pastel-glow: #EDEDED;
+  --pastel-border: #EDEDED;
+  /* step gradient: light orange to brand brown */
+  --step-1-color: #FFB78A;
+  --step-2-color: #FF6A14;
+  --step-3-color: #B9561F;
+  --step-4-color: #7A4A2C;
+  --step-5-color: #473729;
+  --text-dark: #473729;
+  --bg-light: #F4F4F4;
+  /* CTA */
+  --cta-bg: #473729;
+  --cta-primary: #FF6A14;
+  --cta-text-light: #F4F4F4;
+  /* product pages (OEM, roasted, instant, 3-in-1) */
+  --pl-bg: #F4F4F4;
+  --pl-text-main: #473729;
+  --pl-border: #EDEDED;
+  --pl-accent: #FF6A14;
+  --pl-accent-hover: #E5590A;
+  --pl-dark: #473729;
+  /* products overview page */
+  --prod-title: #473729;
+  --prod-border: #EDEDED;
+  --prod-accent: #FF6A14;
+}
+
+/* 3. Tailwind classes with hard-coded hex values in the page markup.
+ * Orange stays on buttons, links, icons and small highlights; large headings and
+ * photo frames use brown / grey, like the reference site. */
+.bg-\[\#d89f3c\] { background-color: #FF6A14 !important; }
+.bg-\[\#fdfaf6\] { background-color: #F4F4F4 !important; }
+.bg-\[\#785340\] { background-color: #5A4A3C !important; }
+.bg-\[\#2a1d17\] { background-color: #3A2E23 !important; }
+
+.text-\[\#3e2723\] { color: #473729 !important; }
+.text-\[\#d89f3c\],
+.text-\[\#e2b86b\],
+.text-\[\#facc15\],
+.group:hover .group-hover\:text-\[\#e2b86b\],
+.group:hover .group-hover\:text-\[\#facc15\] { color: #FF6A14 !important; }
+.text-\[\#f6dcb3\] { color: #F4F4F4 !important; }
+.text-\[\#d4bca4\] { color: #DBDBDB !important; }
+
+.border-\[\#d89f3c\],
+.hover\:border-\[\#d89f3c\]:hover { border-color: #FF6A14 !important; }
+.border-\[\#d89f3c\]\/40 { border-color: rgb(255 106 20 / 0.4) !important; }
+.border-\[\#e2b86b\]\/40 { border-color: rgb(255 106 20 / 0.4) !important; }
+.border-\[\#8e6c52\] { border-color: #6E5B49 !important; }
+
+/* 4. Hard-coded values inside the embedded section styles (not variable-driven).
+ * `html` prefix raises specificity so these beat the later embedded style blocks. */
+html .dexta-video-wrapper { border-color: rgb(255 106 20 / 0.6); box-shadow: 0 0 35px 5px rgb(255 106 20 / 0.4); }
+html .dexta-video-wrapper:hover { box-shadow: 0 0 50px 15px rgb(255 106 20 / 0.6); }
+html .dexta-btn-primary:hover { box-shadow: 0 10px 20px rgb(255 106 20 / 0.3); }
+html .dexta-solutions-header h2 span::before { box-shadow: 0 0 12px 3px rgb(255 106 20 / 0.6); }
+html .dexta-sol-card { border-color: #EDEDED; }
+html .dexta-sol-card:hover { box-shadow: 0 20px 40px rgb(255 106 20 / 0.2); }
+html .dexta-sol-content p { color: #473729; }
+html .dexta-sol-img-box a::after { background: linear-gradient(rgb(0 0 0 / 0) 50%, rgb(71 55 41 / 0.4) 100%); }
+html .dexta-sol-btn-primary:hover,
+html .dexta-sol-btn-secondary:hover,
+html .dexta-cta-btn-primary:hover { box-shadow: 0 15px 25px rgb(255 106 20 / 0.3); }
+html .dexta-cta-btn-outline:hover { background-color: rgb(255 106 20 / 0.1); }
+html .dexta-step-grid .dexta-step-card:hover { box-shadow: 0 30px 60px rgb(255 106 20 / 0.3), 0 10px 20px rgb(0 0 0 / 0.08); }
+html .dexta-heading-wrapper h2 { color: #F4F4F4; }
+html .pl-hero h1 span::before { box-shadow: 0 0 12px 3px rgb(255 106 20 / 0.4); }
+html .pl-pkg-item:hover { border-color: rgb(255 106 20 / 0.4); box-shadow: 0 10px 25px rgb(255 106 20 / 0.15); }
+html .pl-pkg-item:hover .pl-pkg-img-wrapper { box-shadow: 0 0 18px rgb(255 106 20 / 0.35); }
+
+/* 5. Blocksy header button and inline highlight colours */
+[data-header*="type-1"] .ct-header [data-id="button"] { --theme-button-background-initial-color: #FF6A14; }
+[style*="fcb900"] { color: #FF6A14 !important; }
+
+/* 6. Decorative uses toned down: section heading and gallery frames */
+h2.text-\[\#d89f3c\] { color: #473729 !important; }
+div.border-4.border-\[\#d89f3c\] { border-color: #DBDBDB !important; }
+.hover\:shadow-\[0_0_40px_rgba\(216\,159\,60\,0\.5\)\]:hover { box-shadow: 0 0 40px rgb(255 106 20 / 0.4) !important; }
+
+/* 7. Other pages: About, products overview, product pages */
+html .dexta-prod-header h2 span::before { box-shadow: 0 0 12px 3px rgb(255 106 20 / 0.4); }
+html .dexta-prod-card:hover { border-color: rgb(255 106 20 / 0.3); }
+html .dexta-btn-primary { background-color: #FF6A14; border-color: #FF6A14; color: #473729; }
+html .dexta-quality-text,
+html .dexta-nav-arrow,
+html .dexta-highlight,
+html .dexta-step-card:hover .dexta-step-title { color: #FF6A14; }
+html .dexta-quality-text::after { background: rgb(255 106 20 / 0.2); }
+html .dexta-quality-text::before { background: linear-gradient(90deg, transparent, #FF6A14, transparent); }
+html .dexta-highlight::after { background: rgb(255 106 20 / 0.3); }
+html .dexta-cert-icon { background: #F4F4F4; border-color: #FF6A14; color: #FF6A14; box-shadow: 0 10px 25px rgb(255 106 20 / 0.2); }
+html .dexta-step-card::after,
+html .dexta-step-card:nth-child(3)::before { color: #FF6A14; }
+html .dexta-step-card:hover { border-color: #FF6A14; }
+html .dexta-step-number { background: #FF6A14; box-shadow: 0 4px 10px rgb(255 106 20 / 0.4); }
+
+/* 8. Form fields and the WordPress "amber" preset (used by the WhatsApp / Contact buttons) */
+html:root {
+  --theme-form-field-background-initial-color: #F4F4F4;
+  --theme-form-field-background-focus-color: #F4F4F4;
+  --wp--preset--color--luminous-vivid-amber: #FF6A14;
+}
+
+/* 9. Two Stackable blocks on /services with the gold hard-coded in block-specific rules.
+ * These class names belong to those blocks and change if the blocks are rebuilt. */
+html .stk-ca837e8 .stk-button { background: #FF6A14 !important; }
+html .stk-06e678c .stk-button__inner-text { color: #FF6A14 !important; }
+
+/* 10. Mobile menu icon: Blocksy colours it with palette slot 5, which is now light grey on a light header. */
+[data-header*="type-1"] [data-transparent-row="yes"] [data-id="trigger"],
+[data-header*="type-1"] [data-id="trigger"] { --theme-icon-color: #473729; }

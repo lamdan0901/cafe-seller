@@ -1,51 +1,57 @@
-# Dexta homepage redesign: mockups
+# Dexta website: colour palette update
 
-Five standalone design directions for the homepage of https://dextaint.com/ (WordPress, Blocksy theme + Stackable blocks). Nothing has been applied to the live site yet. These mockups exist so one direction can be chosen first.
+Colour update for https://dextaint.com/ (WordPress, Blocksy theme + Stackable blocks). The palette comes from the reference site https://detechcoffee.vn/vi. Text, images and layout are unchanged.
 
-## Context
+The palette was applied to the live site on 2026-12-09 as one block of Additional CSS.
 
-- **Goal:** modernise the UI only. The original text and images stay.
-- **Visual reference:** https://detechcoffee.vn/vi (confirmed with the client). Its wave-cut photo hero, scrolling top strip, alternating image/text bands, centred titles and captioned product grid are reinterpreted in a modern way.
-- **Constraint:** the result must not look AI-generated. That means no cream + serif + terracotta, no near-black + neon accent, no identical rounded-card grids, no gradient washes.
-- **Colour feedback:** the first orange (`#FF6A14`) was too high-contrast and was replaced with calmer accents.
-- **Target stack:** Blocksy + Stackable (Gutenberg), so effects are CSS-only. The only JavaScript is a small mobile menu toggle in A and the preview scaler in `index.html`.
+## Palette
+
+| Role | Colour |
+| --- | --- |
+| Text, headings, links, dark sections | `#473729` (coffee brown) |
+| Accent: buttons, hovers, small highlights | `#FF6A14` (orange) |
+| Soft backgrounds | `#F4F4F4`, `#EDEDED` |
+| Borders | `#EDEDED`, `#DBDBDB` |
+| Page and card background | `#FFFFFF` |
+
+Replaced: gold `#C89211` / `#D89F3C` / `#FCB900` / `#D4AF37`, cream `#FDFAF6` / `#F2EFE7`, and the near-black browns `#22140D` / `#4A3326` / `#3E2723`.
+
+Derived shades (not on the reference site): `#5A4A3C`, `#3A2E23`, `#6E5B49` for the dark cards, and `#FFB78A`, `#B9561F`, `#7A4A2C` for the homepage step gradient.
 
 ## What's here
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Gallery page: live scaled previews of all five mockups, with palette, fonts and an "Open full page" link for each |
-| `mockups/a-wave.html` | **A. Wave.** Condensed uppercase type, roast brown + amber, full-bleed drying-bed hero with a wave swell, a wave-path process diagram |
-| `mockups/b-bands.html` | **B. Bands.** Closest to Detech: alternating 50/50 bands, serif headlines, sage and white bands, cherry accent |
-| `mockups/c-ledger.html` | **C. Ledger.** Sage hero field with a wave-masked farmer photo, ruled product table, centred wide titles |
-| `mockups/d-canopy.html` | **D. Canopy.** Deep green, arch and dome photo masks, overlapping collages, peach accent |
-| `mockups/e-dieline.html` | **E. Dieline.** Teal, pouch-shaped hero photo with a cut line, crop marks and fold lines, proof-sheet gallery |
-| `mockups/img/` | Local copies of the Dexta homepage images |
+| `wordpress/ref-palette.css` | The CSS that is live on the site. Keep it identical to what is published |
 | `assets/` | Product photo folders and `hero.webp` supplied by the client |
-| `mockups/urls.txt` | Leftover image URL list from the download step (safe to delete) |
 
-## Viewing
+## How it is applied
 
-Open `index.html` in a browser. No build step. Fonts load from Google Fonts, so an internet connection is needed. All fonts cover Vietnamese.
+WordPress admin → Appearance → Customize → Additional CSS. The file replaces the field's content (it was empty before).
 
-## Design notes
+It has to override colours in several places, so it is split into sections:
 
-- Each mockup defines its palette and fonts as CSS custom properties in `:root`, so swapping colours is a small edit.
-- Responsive down to 390px. Focus rings are visible. `prefers-reduced-motion` stops the scrolling strip and the one-off animation.
-- FAQ uses native `<details>`.
-- Original copy is kept verbatim, except that leaked page-builder labels ("Hero Section – Dexta Coffee", "for logical grouping…", "Our Facility & Quality Section") were removed and the nav typo "PRIVATE LABLE" became "Private Label".
+1. Blocksy palette variables (`--theme-palette-color-*`).
+2. Variables defined in the page's embedded section styles (`--hero-*`, `--sol-*`, `--dexta-*`, `--step-*`, `--cta-*`, `--pl-*`, `--prod-*`). `html:root` is used so they beat the later embedded `:root` blocks.
+3. Tailwind classes with hex values in the markup, such as `.text-\[\#d89f3c\]`.
+4. Hard-coded gold in section styles (shadows, borders, hovers) on the homepage, About, Products and product pages.
+5. Header button, WordPress amber preset, form fields, the mobile menu icon, and two block-specific Stackable rules on `/services/`.
+
+## Rolling back
+
+Delete the block from Additional CSS and publish. Nothing else was changed.
+
+## Editing
+
+- Change colours in `wordpress/ref-palette.css`, then paste the whole file into Additional CSS and publish.
+- The Blocksy colour pickers no longer have any effect, because the CSS overrides the palette.
+- Don't put `<style>` or other tags in the CSS, even in comments: WordPress rejects markup in custom CSS.
+- If a section is rebuilt in the editor and shows the old gold again, check section 4 or 5 of the CSS.
 
 ## Known issues
 
-- Some source image and caption pairs don't match. For example, "Custom Private Label Packaging" shows a container. They were kept as-is.
-- Two source images (`hero.webp`, `your-brand-private-lable.jpg`) look AI-generated, so they only appear at small product size.
-- D and E use nearly the same accent (`#F0B6A2` and `#F2B3A6`).
-- D's Facility heading column is sparse next to the tall photo grid. E's process band is sparse on desktop.
-- The source copy is templated. It wasn't rewritten, because the brief says to keep it.
-- Mobile layouts were not re-checked after the accent swap in A, B and C.
-
-## Next steps
-
-1. Pick a direction, or a blend of two.
-2. Fix the issues above in the chosen mockup.
-3. Rebuild it on the WordPress site (Blocksy + Stackable) after a backup. The theme CSS and block patterns would be edited through wp-admin.
+- White text on `#FF6A14` is about 2.9:1, below WCAG AA. The reference site does the same. The buttons currently use brown text (about 4:1).
+- Two rules on `/services/` use hashed Stackable class names (`.stk-ca837e8`, `.stk-06e678c`). They stop working if those blocks are rebuilt.
+- FAQ answer text was not checked after publishing.
+- Some source image and caption pairs don't match (for example, "Custom Private Label Packaging" shows a container). They were left as they are.
+- Two source images (`hero.webp`, `your-brand-private-lable.jpg`) look AI-generated.
