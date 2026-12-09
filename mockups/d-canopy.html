@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private Label Coffee &amp; OEM From Vietnam | DEXTA (Mockup D: Canopy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Literata:opsz,wght@7..72,400&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens: swap palette / fonts here ---------- */
+:root{
+  --canopy:#1E4A35;        /* deep leaf green, main field */
+  --canopy-deep:#163828;   /* footer */
+  --moss:#A3C2B4;          /* muted lighter green (cool) */
+  --moss-pale:#DDE8E2;     /* light band */
+  --paper:#F2EEEE;         /* warm grey with a faint rose cast */
+  --ink:#1B2A22;           /* body text on light */
+  --ink-soft:#44544B;      /* secondary text on light (6.9:1) */
+  --on-dark:#D4E2DA;       /* body text on canopy (7.5:1) */
+  --blush:#F0B6A2;         /* the one accent: soft peach-pink, canopy text on it 5.7:1 */
+  --blush-press:#E89F86;
+  --rule:rgba(27,42,34,.18);
+  --rule-dark:rgba(212,226,218,.28);
+  --focus:var(--canopy);
+
+  --display:"Alegreya Sans","Segoe UI",system-ui,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+
+  --max:1200px;
+  --half:600px;
+  --gutter:clamp(1.25rem,4.5vw,3.5rem);
+  --pad-y:clamp(4.5rem,9vw,8rem);
+  --sticky-top:2.5rem;
+  --dome:50% 50% 0 0 / 30% 30% 0 0;  /* soft canopy dome */
+  --arch:999px 999px 0 0;           /* full arch */
+  --leaf:0 50%;                     /* leaf: two rounded opposite corners */
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.75;font-optical-sizing:auto}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.05;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(2.125rem,3.6vw,3.375rem)}
+h3{font-size:clamp(1.375rem,1.8vw,1.625rem);font-weight:700;line-height:1.2}
+p{margin:0}
+ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+figure{margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.on-dark{--focus:var(--blush);--rule:var(--rule-dark);color:#fff}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:50;background:var(--blush);color:var(--canopy);padding:.6rem 1rem;font-family:var(--display);font-weight:700;border-radius:999px}
+.skip:focus{top:1rem}
+
+.wrap{max-width:calc(var(--max) + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
+.sec{padding-block:var(--pad-top,var(--pad-y)) var(--pad-bottom,var(--pad-y))}
+.lead{font-size:1.125rem;color:var(--ink-soft);max-width:60ch}
+.on-dark .lead{color:var(--on-dark)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.7rem 1.5rem;border-radius:999px;border:2px solid transparent;font-family:var(--display);font-weight:700;font-size:1.0625rem;line-height:1.2;text-decoration:none;text-align:center}
+.btn--solid{background:var(--canopy);color:#fff}
+.btn--solid:hover{background:var(--canopy-deep)}
+.btn--blush{background:var(--blush);color:var(--canopy)}
+.btn--blush:hover{background:var(--blush-press)}
+.btn--line{border-color:currentColor;color:var(--canopy)}
+.btn--line:hover{background:var(--canopy);border-color:var(--canopy);color:#fff}
+.on-dark .btn--line{color:#fff}
+.on-dark .btn--line:hover{background:#fff;border-color:#fff;color:var(--canopy)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem 1rem}
+
+/* Shared bleed grid: content columns plus page-edge columns */
+.bleed{display:grid;grid-template-columns:[full-start] minmax(var(--gutter),1fr) [content-start] minmax(0,var(--half)) [mid] minmax(0,var(--half)) [content-end] minmax(var(--gutter),1fr) [full-end]}
+
+/* Sticky split: heading beside scrolling content */
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2.5rem,6vw,6rem);align-items:start}
+.split__head{position:sticky;top:var(--sticky-top);display:grid;gap:1.25rem}
+
+/* ---------- Top strip ---------- */
+.strip{background:var(--moss);color:var(--canopy-deep);font-family:var(--display);font-weight:500;font-size:1rem;overflow:hidden}
+.strip__track{display:flex;width:max-content;animation:drift 38s linear infinite}
+.strip__list{display:flex;align-items:center}
+.strip__list li{display:flex;align-items:center;gap:1.25rem;padding:.55rem 1.25rem;white-space:nowrap}
+.strip__list li::after{content:"";width:.7rem;height:.7rem;background:var(--canopy);border-radius:0 100%}
+@keyframes drift{to{transform:translateX(-50%)}}
+
+/* ---------- Header ---------- */
+.site-header{background:var(--canopy);color:#fff;position:relative;z-index:10}
+.site-header .wrap{display:flex;align-items:center;gap:1.5rem;min-height:5.5rem}
+.logo img{width:64px;height:64px}
+.nav{margin-left:auto}
+.nav__list{display:flex;align-items:center;gap:.25rem}
+.nav__list > li{position:relative}
+.nav a:not(.btn){display:block;padding:.5rem .8rem;font-family:var(--display);font-weight:500;font-size:1.0625rem;text-decoration:none;border-radius:999px}
+.nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:.3em}
+.nav__has-sub > a::after{content:"";display:inline-block;width:.4em;height:.4em;margin-left:.45em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-.2em) rotate(45deg)}
+.nav__sub{position:absolute;left:0;top:100%;min-width:15rem;padding:.5rem 0;background:var(--paper);color:var(--ink);border-top:3px solid var(--blush);display:none;--focus:var(--canopy)}
+.nav .nav__sub a{border-radius:0;padding:.55rem 1.1rem}
+.nav__has-sub:hover .nav__sub,.nav__has-sub:focus-within .nav__sub{display:block}
+.nav__cta{margin-left:.75rem}
+.menu-btn{display:none;margin-left:auto;background:none;border:2px solid currentColor;color:#fff;border-radius:999px;padding:.5rem 1.1rem;font:700 1rem/1 var(--display);min-height:2.75rem;cursor:pointer}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--canopy);overflow-x:clip;padding-top:clamp(2rem,5vw,4rem)}
+.hero__text{grid-column:content-start/mid;align-self:center;padding:clamp(1rem,4vw,3rem) clamp(1.25rem,2.5vw,2rem) calc(clamp(48px,8vw,120px) + 3rem) 0;display:grid;gap:1.5rem;position:relative;z-index:3}
+.hero h1{font-size:clamp(2.75rem,4.7vw,4.25rem);line-height:1;color:#fff}
+.hero__text p{color:var(--on-dark);font-size:1.1875rem;max-width:36ch}
+.hero__text .actions{margin-top:.75rem}
+.hero__media{grid-column:mid/full-end;position:relative;z-index:2;align-self:end;animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+.hero__arch{width:100%;height:clamp(420px,46vw,680px);object-fit:cover;object-position:50% 62%;border-radius:var(--arch);border-bottom-right-radius:0}
+.hero__leaf{position:absolute;left:-9%;bottom:16%;width:clamp(130px,15vw,220px);aspect-ratio:1;object-fit:cover;object-position:50% 28%;border-radius:var(--leaf);border:8px solid var(--canopy)}
+.hero__wave{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:clamp(48px,8vw,120px);color:var(--paper);z-index:1}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+
+/* ---------- Who are you ---------- */
+.who .split__head p{font-family:var(--display);font-weight:500;font-size:1.25rem;color:var(--ink-soft);max-width:22ch;line-height:1.35}
+.audiences{display:grid;gap:clamp(3.5rem,7vw,6rem)}
+.aud{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,3.5vw,3rem);align-items:start}
+.aud img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--arch)}
+.aud__for{font-family:var(--display);font-size:1.125rem;color:var(--ink-soft);margin-top:.35rem}
+.pains{margin-top:1.5rem;border-top:2px solid var(--canopy)}
+.pains div{padding:1.1rem 0 1.25rem;border-bottom:1px solid var(--rule)}
+.pains dt{font-family:var(--display);font-weight:700;font-size:1.1875rem;color:var(--canopy)}
+.pains dd{margin-top:.35rem;max-width:62ch}
+
+/* ---------- Products ---------- */
+.products{background:var(--moss-pale)}
+.center-head{text-align:center;display:grid;justify-items:center;gap:1.25rem;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.center-head .lead{max-width:58ch}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(2rem,3vw,2.75rem) clamp(1.25rem,2.5vw,2.25rem)}
+.product img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--dome)}
+.product h3{margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--rule)}
+.product h3 a{text-decoration:none}
+.product h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.product p{margin-top:.6rem;font-size:1rem;color:var(--ink-soft)}
+.products .actions{justify-content:center;margin-top:clamp(2.5rem,5vw,3.5rem)}
+
+/* ---------- Why ---------- */
+.why{background:var(--canopy)}
+.reasons{counter-reset:none}
+.reason{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.5rem 1.5rem;padding-block:2rem 2.25rem;border-top:1px solid var(--rule)}
+.reason:last-child{border-bottom:1px solid var(--rule)}
+.reason__num{font-family:var(--display);font-weight:800;font-size:3rem;line-height:1;color:var(--blush)}
+.reason h3{color:#fff}
+.reason p{grid-column:2;color:var(--on-dark);max-width:48ch}
+
+/* ---------- Process ---------- */
+.process{overflow-x:clip;--pad-bottom:0px}
+.process__photo{grid-column:full-start/mid;align-self:stretch}
+.process__photo img{width:100%;height:100%;min-height:560px;object-fit:cover;object-position:50% 45%;border-radius:0 280px 0 0}
+.process__body{grid-column:mid/content-end;padding-left:clamp(2rem,6vw,5.5rem);display:grid;gap:2rem;align-content:center}
+.steps{position:relative}
+.steps li{position:relative;display:flex;align-items:center;gap:1.25rem;padding-block:.85rem;font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.2}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:1.375rem;top:calc(50% + 1.375rem);height:calc(100% - 2.75rem);width:2px;background:var(--moss)}
+.steps__num{flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;border:2px solid var(--canopy);font-size:1.125rem;color:var(--canopy)}
+.steps li:last-child .steps__num{background:var(--canopy);color:#fff}
+
+/* ---------- Facility ---------- */
+.facility{background:var(--moss-pale)}
+.certs{margin-top:.75rem;border-top:2px solid var(--canopy)}
+.certs div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding-block:.85rem;border-bottom:1px solid var(--rule)}
+.certs dt{font-family:var(--display);font-weight:800;font-size:1.75rem;line-height:1.1;color:var(--canopy)}
+.certs dd{font-family:var(--display);font-weight:500;font-size:1.0625rem;color:var(--ink-soft)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 1.25rem}
+.gallery figure:nth-child(3n+2){transform:translateY(3rem)}
+.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.gallery figcaption{margin-top:.6rem;font-family:var(--display);font-weight:500;font-size:1rem;line-height:1.3}
+.facility .split{padding-bottom:3rem}
+.photo-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.75rem;margin-top:clamp(3.5rem,7vw,6rem);padding-inline:.75rem}
+.photo-row img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--arch)}
+
+/* ---------- CTA ---------- */
+.cta{background:var(--canopy);overflow-x:clip}
+.cta__inner{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2.5rem,6vw,6rem);align-items:center}
+.cta__text{display:grid;gap:1.5rem}
+.cta__text h2{color:#fff;font-size:clamp(2.375rem,4.4vw,4rem)}
+.cta__text p{color:var(--on-dark);font-size:1.1875rem;max-width:40ch}
+.cta__text .actions{margin-top:.5rem}
+.duo{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
+.duo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--arch)}
+.duo__a{grid-column:1/9;grid-row:1}
+.duo__b{grid-column:7/13;grid-row:1;margin-top:42%;position:relative;border:8px solid var(--canopy);border-radius:var(--arch);overflow:hidden}
+.duo__b img{border-radius:0}
+
+/* ---------- FAQ ---------- */
+.faq-list{border-top:2px solid var(--canopy)}
+.faq-list details{border-bottom:1px solid var(--rule)}
+.faq-list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:1.25rem 0;font-family:var(--display);font-weight:700;font-size:1.3125rem;line-height:1.3}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"";flex:none;width:1.75rem;height:1.75rem;border-radius:50%;background:
+  linear-gradient(var(--canopy),var(--canopy)) center/12px 2px no-repeat,
+  linear-gradient(var(--canopy),var(--canopy)) center/2px 12px no-repeat,
+  var(--moss-pale)}
+.faq-list details[open] summary::after{transform:rotate(45deg)}
+.faq-list details p{padding:0 3rem 1.5rem 0;max-width:62ch;color:var(--ink-soft)}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--canopy-deep);color:var(--on-dark);padding-block:clamp(3.5rem,7vw,5.5rem) 2rem}
+.footer__top{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2.6fr));gap:2.5rem}
+.footer__brand img{width:88px;height:88px}
+.footer__brand p{margin-top:1.25rem;max-width:34ch;color:#fff}
+.site-footer h2{font-size:1.25rem;font-weight:700;color:#fff;margin-bottom:.9rem}
+.footer__top li + li{margin-top:.45rem}
+.site-footer a{text-decoration:none}
+.site-footer a:hover{text-decoration:underline;text-underline-offset:.2em}
+.footer__info{font-style:normal;display:grid;gap:.45rem}
+.footer__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem;margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--rule);font-size:.9375rem}
+.footer__bottom ul{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+.footer__bottom p{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery figure:nth-child(3n+2){transform:none}
+  .gallery figure:nth-child(even){transform:translateY(2.5rem)}
+  .footer__top{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .footer__brand{grid-column:1/-1}
+}
+@media (max-width:1023px){
+  .menu-btn{display:inline-flex;align-items:center}
+  .nav{position:absolute;left:0;right:0;top:100%;background:var(--canopy);padding:.5rem var(--gutter) 1.5rem;border-top:1px solid var(--rule-dark);display:none}
+  .menu-btn[aria-expanded="true"] + .nav{display:block}
+  .nav__list{flex-direction:column;align-items:stretch}
+  .nav a:not(.btn){padding:.7rem 0}
+  .nav__sub{position:static;display:block;background:none;color:inherit;border:0;padding:0 0 0 1rem;--focus:var(--blush)}
+  .nav .nav__sub a{padding:.5rem 0}
+  .nav__cta{margin:1rem 0 0}
+  .nav__cta .btn{display:flex}
+}
+@media (max-width:900px){
+  .bleed{grid-template-columns:[full-start] var(--gutter) [content-start] minmax(0,1fr) [mid content-end] var(--gutter) [full-end]}
+  .hero__text{grid-column:content-start/content-end;padding:1rem 0 2.5rem}
+  .hero__media{grid-column:content-start/full-end;margin-left:15%}
+  .hero__arch{height:clamp(360px,90vw,520px)}
+  .hero__leaf{left:-18%;bottom:14%;width:clamp(110px,30vw,180px)}
+  .split,.cta__inner{grid-template-columns:minmax(0,1fr)}
+  .split__head{position:static}
+  .process__photo{grid-column:full-start/content-end}
+  .process__photo img{min-height:0;height:auto;aspect-ratio:4/3;border-radius:0 180px 0 0}
+  .process{--pad-bottom:var(--pad-y)}
+  .process__body{grid-column:content-start/content-end;padding-top:3rem}
+  .duo{max-width:480px}
+}
+@media (max-width:640px){
+  .aud{grid-template-columns:minmax(0,1fr)}
+  .aud img{aspect-ratio:4/3;max-height:none}
+  .product-grid{grid-template-columns:minmax(0,1fr)}
+  .product img{aspect-ratio:1}
+  .gallery{gap:1.5rem .75rem}
+  .gallery figure:nth-child(even){transform:translateY(1.75rem)}
+  .gallery figcaption{font-size:.9375rem}
+  .photo-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);gap:.6rem}
+  .photo-row img{flex:none;width:58%;scroll-snap-align:start}
+  .footer__top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .footer__info-col{grid-column:1/-1}
+  .faq-list details p{padding-right:0}
+  .reason{grid-template-columns:3.75rem minmax(0,1fr)}
+  .reason__num{font-size:2.25rem}
+  .steps li{font-size:1.3125rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .strip__track{animation:none;width:auto;justify-content:center}
+  .strip__list{flex-wrap:wrap;justify-content:center}
+  .strip__list[aria-hidden="true"],.strip__list li:last-child::after{display:none}
+  .hero__media{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="strip" role="region" aria-label="Highlights">
+  <div class="strip__track">
+    <ul class="strip__list">
+      <li>MOQ from 220lbs</li>
+      <li>Custom Packaging</li>
+      <li>US Export Support</li>
+      <li>FDA / HACCP / ISO</li>
+    </ul>
+    <ul class="strip__list" aria-hidden="true">
+      <li>MOQ from 220lbs</li>
+      <li>Custom Packaging</li>
+      <li>US Export Support</li>
+      <li>FDA / HACCP / ISO</li>
+    </ul>
+    <ul class="strip__list" aria-hidden="true">
+      <li>MOQ from 220lbs</li>
+      <li>Custom Packaging</li>
+      <li>US Export Support</li>
+      <li>FDA / HACCP / ISO</li>
+      <li>MOQ from 220lbs</li>
+      <li>Custom Packaging</li>
+      <li>US Export Support</li>
+      <li>FDA / HACCP / ISO</li>
+    </ul>
+  </div>
+</div>
+
+<header class="site-header on-dark">
+  <div class="wrap">
+    <a class="logo" href="https://dextaint.com/"><img src="img/logo_dexta_coffee_in_vietnam-removebg-preview.webp" width="500" height="500" alt="Dexta, Vietnamese coffee exporter, home"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul class="nav__list">
+        <li><a href="https://dextaint.com/" aria-current="page">Home</a></li>
+        <li><a href="https://dextaint.com/about/">About Dexta</a></li>
+        <li class="nav__has-sub"><a href="https://dextaint.com/services/">Products</a>
+          <ul class="nav__sub">
+            <li><a href="https://dextaint.com/services/oem-private-label/">OEM / Private Label</a></li>
+            <li><a href="https://dextaint.com/services/roasted-coffee-beans/">Roasted Coffee Beans</a></li>
+            <li><a href="https://dextaint.com/services/3-in-1-instant-coffee/">3 In 1 Instant Coffee</a></li>
+            <li><a href="https://dextaint.com/services/instant-coffee/">Instant Coffee</a></li>
+          </ul>
+        </li>
+        <li><a href="https://dextaint.com/blog/">Blog</a></li>
+        <li><a href="https://dextaint.com/contact/">Contact Us</a></li>
+        <li class="nav__cta"><a class="btn btn--blush" href="https://dextaint.com/contact/">Request Free Samples</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero bleed on-dark" aria-labelledby="hero-title">
+    <div class="hero__text">
+      <h1 id="hero-title">Launch Your Coffee Brand Faster,<br> With Less Risk</h1>
+      <p>Quality coffee products and private label solutions from Vietnam, helping businesses launch faster, sell sooner and grow with confidence.</p>
+      <div class="actions">
+        <a class="btn btn--blush" href="https://wa.me/84853872057">Request Quote</a>
+        <a class="btn btn--line" href="https://dextaint.com/contact/">Claim Free Sample</a>
+      </div>
+    </div>
+    <div class="hero__media">
+      <img class="hero__arch" src="img/garden-coffee-e1789814892843.jpg" width="1536" height="1587" alt="Coffee cherries drying on raised beds under open sky in the Vietnamese highlands">
+      <img class="hero__leaf" src="img/coffee-bean-in-hand.jpg" width="1536" height="2048" alt="A hand holding freshly picked ripe coffee cherries">
+    </div>
+    <svg class="hero__wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 70C210 118 420 112 690 62S1160 6 1440 58V120H0Z" fill="currentColor"/></svg>
+  </section>
+
+  <section class="who sec" aria-labelledby="who-title">
+    <div class="wrap split">
+      <header class="split__head">
+        <h2 id="who-title">Who are you?</h2>
+        <p>B2B Coffee Roasting &amp; Private Label Solutions</p>
+      </header>
+      <div class="audiences">
+        <article class="aud" aria-labelledby="aud-1">
+          <img src="img/praparing-packing.jpg" width="810" height="1080" alt="Open coffee pouches filled with roasted beans, ready for sealing">
+          <div>
+            <h3 id="aud-1">Launch a Brand</h3>
+            <p class="aud__for">(For Startups &amp; Local Shops)</p>
+            <dl class="pains">
+              <div><dt>Capital Tie-Up Fears</dt><dd>Most roasters demand massive minimum orders, forcing you to risk crucial startup capital on unproven inventory before you even test the market.</dd></div>
+              <div><dt>Production Overwhelm</dt><dd>Juggling multiple vendors for sourcing, roasting, and packaging design creates endless stress and delays your launch.</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="aud" aria-labelledby="aud-2">
+          <img src="img/coffee-bag-packaging.jpg" width="1108" height="1477" alt="Shipping container loaded with palletised coffee sacks">
+          <div>
+            <h3 id="aud-2">Source at Scale</h3>
+            <p class="aud__for">(For Importers &amp; Distributors)</p>
+            <dl class="pains">
+              <div><dt>Quality Inconsistency</dt><dd>A single flawed batch or flavor shift in a massive volume order can jeopardize your hard-earned distribution contracts and damage your reputation.</dd></div>
+              <div><dt>Logistical Nightmares</dt><dd>Complex export documentation, customs delays, and unpredictable supply chains constantly threaten to stall your bulk container shipments.</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="products sec" aria-labelledby="products-title">
+    <div class="wrap">
+      <header class="center-head">
+        <h2 id="products-title">Our Coffee Solutions</h2>
+        <p class="lead">Roasted coffee, instant coffee, 3-in-1 mixes, and private-label solutions—with flexible sourcing, custom packaging, and production for your market.</p>
+      </header>
+      <ul class="product-grid">
+        <li class="product">
+          <img src="img/your-brand-private-lable.jpg" width="1122" height="1402" alt="Blank private label coffee bags and boxes ready for your brand">
+          <h3><a href="https://dextaint.com/services/oem-private-label/">OEM / Private Label</a></h3>
+          <p>Launch without capital fears or vendor stress. Our end-to-end OEM solutions offer low minimums and handle all production seamlessly.</p>
+        </li>
+        <li class="product">
+          <img src="img/dexta-roasted-robusta-1.jpg" width="1000" height="1000" alt="Scoop of Dexta roasted Robusta coffee beans">
+          <h3><a href="https://dextaint.com/services/roasted-coffee-beans/">Roasted Coffee Beans</a></h3>
+          <p>Protect your reputation from flavor shifts. We guarantee 100% batch-to-batch consistency for massive volumes, crafted to your exact profile.</p>
+        </li>
+        <li class="product">
+          <img src="img/dexta-spray-dried-instant-coffee-1.jpg" width="800" height="800" alt="Spoonful of Dexta spray-dried instant coffee powder">
+          <h3><a href="https://dextaint.com/services/instant-coffee/">Instant Coffee</a></h3>
+          <p>Escape complex supply chains and customs delays. We ensure smooth export documentation and reliable, on-time bulk container shipments.</p>
+        </li>
+        <li class="product">
+          <img src="img/dexta-three-in-one-instant-coffee-1.jpg" width="800" height="800" alt="Bowl of Dexta 3 in 1 instant coffee mix">
+          <h3><a href="https://dextaint.com/services/3-in-1-instant-coffee/">3 In 1 Instant Coffee</a></h3>
+          <p>Convenient all-in-one blends combining premium coffee, creamer, and sugar. Perfect for modern retail markets and consumer convenience.</p>
+        </li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn--solid" href="https://dextaint.com/contact/">Request a Free Consultation</a>
+        <a class="btn btn--line" href="https://wa.me/84853872057">Have a Question?</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="why sec on-dark" aria-labelledby="why-title">
+    <div class="wrap split">
+      <header class="split__head">
+        <h2 id="why-title">Why brands choose Dexta?</h2>
+        <p class="lead">We solve the complexity of international coffee sourcing, production, and compliance so you can focus on sales.</p>
+      </header>
+      <ol class="reasons">
+        <li class="reason">
+          <span class="reason__num" aria-hidden="true">01</span>
+          <h3>Start Small, Scale Fast</h3>
+          <p>Start from 220lbs with samples and flexible order options to validate your market.</p>
+        </li>
+        <li class="reason">
+          <span class="reason__num" aria-hidden="true">02</span>
+          <h3>Build Your Own Coffee Brand</h3>
+          <p>Custom coffee profiles and premium packaging tailored exclusively for your brand.</p>
+        </li>
+        <li class="reason">
+          <span class="reason__num" aria-hidden="true">03</span>
+          <h3>Export Without Complexity</h3>
+          <p>Full documentation and logistics support for seamless U.S. and global imports.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="process sec bleed" aria-labelledby="process-title">
+    <figure class="process__photo">
+      <img src="img/farmer.jpg" width="960" height="1280" alt="A farmer raking coffee cherries across a long drying bed">
+    </figure>
+    <div class="process__body">
+      <h2 id="process-title">From Sample To Scale</h2>
+      <ol class="steps">
+        <li><span class="steps__num" aria-hidden="true">1</span>Share your needs</li>
+        <li><span class="steps__num" aria-hidden="true">2</span>Get your samples</li>
+        <li><span class="steps__num" aria-hidden="true">3</span>Test &amp; approve</li>
+        <li><span class="steps__num" aria-hidden="true">4</span>Production</li>
+        <li><span class="steps__num" aria-hidden="true">5</span>Export &amp; scale</li>
+      </ol>
+      <div class="actions"><a class="btn btn--solid" href="https://dextaint.com/contact/">Get Free Samples</a></div>
+    </div>
+  </section>
+
+  <section class="facility sec" aria-labelledby="facility-title">
+    <div class="wrap split">
+      <header class="split__head">
+        <h2 id="facility-title">Our Facility &amp; Quality</h2>
+        <p class="lead">From carefully sourced coffee to production, packaging, and export, we help businesses create consistent, high-quality coffee products under their own brand.</p>
+        <dl class="certs">
+          <div><dt>FDA</dt><dd>Registered</dd></div>
+          <div><dt>HACCP</dt><dd>Food Safety</dd></div>
+          <div><dt>ISO 22000</dt><dd>Certified</dd></div>
+        </dl>
+      </header>
+      <div class="gallery">
+        <figure><img src="img/vietnam-coffee-export.jpg" width="1600" height="1200" alt="Global Coffee Export"><figcaption>Global Coffee Export</figcaption></figure>
+        <figure><img src="img/fresh-coffee-cherries-vietnam.jpg" width="1000" height="600" alt="Fresh Coffee Cherries Sourcing"><figcaption>Fresh Coffee Cherries Sourcing</figcaption></figure>
+        <figure><img src="img/coffee-shipping-export.jpg" width="1600" height="1200" alt="International Shipping &amp; Logistics"><figcaption>International Shipping &amp; Logistics</figcaption></figure>
+        <figure><img src="img/coffee-roasting-process.jpg" width="541" height="720" alt="Precision Coffee Roasting"><figcaption>Precision Coffee Roasting</figcaption></figure>
+        <figure><img src="img/coffee-quality-control-lab1.jpg" width="960" height="1280" alt="Strict Quality Control Lab"><figcaption>Strict Quality Control Lab</figcaption></figure>
+        <figure><img src="img/coffee-processing-facility-vietnam.jpg" width="1600" height="1200" alt="Advanced Processing Facility"><figcaption>Advanced Processing Facility</figcaption></figure>
+        <figure><img src="img/coffee-cherry-harvesting.jpg" width="444" height="450" alt="Coffee Cherry Harvesting"><figcaption>Coffee Cherry Harvesting</figcaption></figure>
+        <figure><img src="img/coffee-bag-packaging1.jpg" width="1600" height="1200" alt="OEM Bag Packaging"><figcaption>OEM Bag Packaging</figcaption></figure>
+        <figure><img src="img/b2b-coffee-supplier.jpg" width="1600" height="1600" alt="Trusted B2B Coffee Supplier"><figcaption>Trusted B2B Coffee Supplier</figcaption></figure>
+        <figure><img src="img/coffee-bag-packaging.jpg" width="1108" height="1477" alt="Custom Private Label Packaging"><figcaption>Custom Private Label Packaging</figcaption></figure>
+        <figure><img src="img/packed-coffee-in-vietnam.jpg" width="660" height="930" alt="Bulk Export Warehouse"><figcaption>Bulk Export Warehouse</figcaption></figure>
+        <figure><img src="img/packed-coffee-in-vietnam-for-private-lable.jpg" width="1280" height="1707" alt="Private Label Ready Production"><figcaption>Private Label Ready Production</figcaption></figure>
+      </div>
+    </div>
+    <div class="photo-row" role="region" aria-label="More photos from production and packing" tabindex="0">
+      <img src="img/Ban-sao-roasted-coffee.jpg" width="1536" height="2048" alt="A handful of freshly roasted beans held over the roaster's cooling tray">
+      <img src="img/coffee-roasting-facility.jpg" width="1536" height="2048" alt="Sealed coffee packs boxed for shipment">
+      <img src="img/coffee-quality-control-lab.jpg-.jpg" width="1276" height="956" alt="Roasting floor with drum roaster and cooling tray">
+      <img src="img/green-bean-coffee.jpg" width="1280" height="2276" alt="Labelled spray-dried instant coffee samples on a test card">
+      <img src="img/coffee.-from-vietnam.jpg" width="960" height="1280" alt="Pallets of coffee sacks wrapped for export">
+    </div>
+  </section>
+
+  <section class="cta sec on-dark" aria-labelledby="cta-title">
+    <div class="wrap cta__inner">
+      <div class="cta__text">
+        <h2 id="cta-title">Let’s Build Your Coffee Business</h2>
+        <p>Tell us your coffee needs. From product selection to private label and export, we’re here to help.</p>
+        <div class="actions">
+          <a class="btn btn--blush" href="https://wa.me/84853872057">Discuss your requirements</a>
+          <a class="btn btn--line" href="https://dextaint.com/contact/">Request product details</a>
+        </div>
+      </div>
+      <div class="duo">
+        <img class="duo__a" src="img/coffee-bean.jpg" width="1350" height="1800" alt="A carpet of ripe red coffee cherries drying in the sun">
+        <figure class="duo__b"><img src="img/roasted-coffee-from-vietnam-1.jpg" width="958" height="1704" alt="A scoop of glossy roasted Vietnamese coffee beans"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq sec" aria-labelledby="faq-title">
+    <div class="wrap split">
+      <header class="split__head">
+        <h2 id="faq-title">FAQs</h2>
+        <div class="actions"><a class="btn btn--line" href="https://wa.me/84853872057">Contact Us</a></div>
+      </header>
+      <div class="faq-list">
+        <details><summary>What is your minimum order quantity?</summary><p>Our minimum order quantity starts from just 220lbs for roasted coffee.</p></details>
+        <details><summary>How do I start working with DEXTA?</summary><p>Simply contact our team and we’ll guide you through every step, from coffee selection to production.</p></details>
+        <details><summary>Can you roast according to our recipe?</summary><p>Yes. We can reproduce your roast profile or fine-tune it to match your expectations.</p></details>
+        <details><summary>Do you ship internationally?</summary><p>Yes. We export coffee worldwide by both air and sea.</p></details>
+        <details><summary>How long does production take?</summary><p>Most orders are completed within 3–4 weeks after design approval and order confirmation.</p></details>
+        <details><summary>Can you design my packaging?</summary><p>Yes. We provide packaging design support, logo placement and print-ready files.</p></details>
+        <details><summary>Can you help create my coffee blend?</summary><p>Yes. Our roasting team can help you develop a signature blend tailored to your target market and preferred flavor profile.</p></details>
+        <details><summary>Can I order samples first?</summary><p>Absolutely. We encourage you to evaluate our coffee before placing a production order.</p></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="https://dextaint.com/"><img src="img/logo_dexta_coffee_in_vietnam-removebg-preview.webp" width="500" height="500" alt="Dexta, Vietnamese coffee exporter, home"></a>
+        <p>Empowering your brand with premium coffee export and low-MOQ Private Label solutions.</p>
+      </div>
+      <nav aria-labelledby="f-solutions">
+        <h2 id="f-solutions">Solutions</h2>
+        <ul>
+          <li><a href="https://dextaint.com/services/oem-private-label/">OEM/Private Label</a></li>
+          <li><a href="https://dextaint.com/services/roasted-coffee-beans/">Roasted Coffee</a></li>
+          <li><a href="https://dextaint.com/services/instant-coffee/">Instant Coffee</a></li>
+          <li><a href="https://dextaint.com/services/3-in-1-instant-coffee/">3 In 1 Instant Coffee</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-company">
+        <h2 id="f-company">Company</h2>
+        <ul>
+          <li><a href="https://dextaint.com/about/">About Us</a></li>
+          <li><a href="https://dextaint.com/contact/">Contact Us</a></li>
+        </ul>
+      </nav>
+      <div class="footer__info-col">
+        <h2>Information</h2>
+        <address class="footer__info">
+          <span>DEXTA INT COMPANY LIMITED</span>
+          <span>Tel: <a href="tel:84853872057">+84 853 872 057</a></span>
+          <span>Email: <a href="mailto:info@dextaint.com">info@dextaint.com</a></span>
+        </address>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p><a href="https://dextaint.com/privacy-policy/">Privacy Policy</a><span>Copyright © 2026</span></p>
+      <ul aria-label="Social links">
+        <li><a href="https://wa.me/84853872057">WhatsApp</a></li>
+        <li><a href="https://www.linkedin.com/company/dexta-int-company-limited/">LinkedIn</a></li>
+        <li><a href="https://www.facebook.com/share/14gm2toYNTU/?mibextid=wwXIfr">Facebook</a></li>
+        <li><a href="https://youtube.com/@dextacoffeesolutions?si=j7Djf0zIfGu-bb1s">YouTube</a></li>
+        <li><a href="mailto:info@dextaint.com">Email</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelector('.menu-btn').addEventListener('click', function () {
+  this.setAttribute('aria-expanded', String(this.getAttribute('aria-expanded') !== 'true'));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dexta homepage: five design directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Archivo:wdth,wght@62..125,700..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#3A2A1F;
+  --muted:#6B5C50;
+  --paper:#FFFFFF;
+  --wash:#F3F4F1;
+  --rule:rgba(58,42,31,.16);
+  --focus:#3A2A1F;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:400 1rem/1.65 "Be Vietnam Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
+h1,h2,p,ul{margin:0}
+ul{padding:0;list-style:none}
+
+.page{width:min(100% - 2*clamp(20px,5vw,64px),1240px);margin-inline:auto;padding-block:clamp(40px,6vw,88px)}
+header{max-width:62ch}
+h1{font:800 clamp(2.4rem,5.4vw,4.4rem)/.96 Archivo,sans-serif;font-stretch:70%;text-transform:uppercase;text-wrap:balance}
+header p{margin-top:20px;color:var(--muted);font-size:1.05rem}
+
+.list{display:grid;gap:clamp(40px,6vw,80px);margin-top:clamp(40px,6vw,72px)}
+.option{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.option:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.option:nth-child(even) .preview{order:2}
+
+.preview{position:relative;display:block;aspect-ratio:1440/900;overflow:hidden;background:var(--paper);border:1px solid var(--rule);border-radius:6px}
+.preview iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
+.preview::after{content:"";position:absolute;inset:0}
+
+.option h2{font:800 clamp(1.9rem,3.2vw,2.8rem)/1 Archivo,sans-serif;font-stretch:72%;text-transform:uppercase}
+.option p{margin-top:14px;max-width:46ch}
+.facts{margin-top:20px;display:grid;gap:8px;font-size:.95rem}
+.facts li{display:grid;grid-template-columns:7.5rem 1fr;gap:12px;padding-top:8px;border-top:1px solid var(--rule)}
+.facts span:first-child{color:var(--muted)}
+.swatches{display:flex;gap:6px;align-items:center}
+.swatches i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.open{display:inline-flex;align-items:center;min-height:48px;margin-top:24px;padding:0 26px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}
+.open:hover{background:#2A1E16}
+
+footer{margin-top:clamp(48px,6vw,88px);padding-top:24px;border-top:1px solid var(--rule);color:var(--muted);font-size:.92rem;max-width:70ch}
+
+@media (max-width:860px){
+  .option,.option:nth-child(even){grid-template-columns:1fr}
+  .option:nth-child(even) .preview{order:0}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <h1>Dexta homepage: five design directions</h1>
+    <p>Each direction keeps the original text and photos from dextaint.com and modernises the look of detechcoffee.vn: its wave-cut hero, scrolling top strip, alternating bands and captioned grid. Open one to see the full page.</p>
+  </header>
+
+  <ul class="list">
+    <li class="option">
+      <a class="preview" href="mockups/a-wave.html" tabindex="-1" aria-hidden="true"><iframe src="mockups/a-wave.html" title="" tabindex="-1" scrolling="no"></iframe></a>
+      <div>
+        <h2>A. Wave</h2>
+        <p>Detech's curved hero, pushed to full scale. A real drying-bed photo shows through the wave, and the five-step process runs along a wavy line.</p>
+        <ul class="facts">
+          <li><span>Colour</span><span class="swatches" aria-label="Roast brown, honey amber, leaf green"><i style="background:#3A2A1F"></i><i style="background:#E3A94F"></i><i style="background:#2F6B3A"></i></span></li>
+          <li><span>Type</span><span>Archivo condensed, Be Vietnam Pro</span></li>
+          <li><span>Feel</span><span>Bold, photo-led</span></li>
+        </ul>
+        <a class="open" href="mockups/a-wave.html">Open full page</a>
+      </div>
+    </li>
+
+    <li class="option">
+      <a class="preview" href="mockups/b-bands.html" tabindex="-1" aria-hidden="true"><iframe src="mockups/b-bands.html" title="" tabindex="-1" scrolling="no"></iframe></a>
+      <div>
+        <h2>B. Bands</h2>
+        <p>Detech's alternating image and text bands become the rhythm of the whole page. Large photos, no cards or shadows, and colour kept for buttons only.</p>
+        <ul class="facts">
+          <li><span>Colour</span><span class="swatches" aria-label="Ink brown, leaf green, sage, coffee-cherry red"><i style="background:#473729"></i><i style="background:#3F6B3B"></i><i style="background:#DDE5D6"></i><i style="background:#B04A3D"></i></span></li>
+          <li><span>Type</span><span>Newsreader, Hanken Grotesk</span></li>
+          <li><span>Feel</span><span>Calm, editorial</span></li>
+        </ul>
+        <a class="open" href="mockups/b-bands.html">Open full page</a>
+      </div>
+    </li>
+
+    <li class="option">
+      <a class="preview" href="mockups/c-ledger.html" tabindex="-1" aria-hidden="true"><iframe src="mockups/c-ledger.html" title="" tabindex="-1" scrolling="no"></iframe></a>
+      <div>
+        <h2>C. Ledger</h2>
+        <p>A full colour field in the hero and closing band, with the four products set as a ruled table. Detech's centred titles and captioned photo grid stay.</p>
+        <ul class="facts">
+          <li><span>Colour</span><span class="swatches" aria-label="Leaf sage, ink brown, leaf green"><i style="background:#B9C99C"></i><i style="background:#473729"></i><i style="background:#2F6B3A"></i></span></li>
+          <li><span>Type</span><span>Anybody, Archivo</span></li>
+          <li><span>Feel</span><span>Graphic, tabular</span></li>
+        </ul>
+        <a class="open" href="mockups/c-ledger.html">Open full page</a>
+      </div>
+    </li>
+
+    <li class="option">
+      <a class="preview" href="mockups/d-canopy.html" tabindex="-1" aria-hidden="true"><iframe src="mockups/d-canopy.html" title="" tabindex="-1" scrolling="no"></iframe></a>
+      <div>
+        <h2>D. Canopy</h2>
+        <p>Deep leaf green with arch-shaped photo masks and overlapping photo collages. The Detech wave appears once, on the hero edge, and section headings stay beside the scrolling content.</p>
+        <ul class="facts">
+          <li><span>Colour</span><span class="swatches" aria-label="Deep green, light green, peach-pink"><i style="background:#1E4A35"></i><i style="background:#A3C2B4"></i><i style="background:#F0B6A2"></i></span></li>
+          <li><span>Type</span><span>Alegreya Sans, Literata</span></li>
+          <li><span>Feel</span><span>Organic, photo-immersive</span></li>
+        </ul>
+        <a class="open" href="mockups/d-canopy.html">Open full page</a>
+      </div>
+    </li>
+
+    <li class="option">
+      <a class="preview" href="mockups/e-dieline.html" tabindex="-1" aria-hidden="true"><iframe src="mockups/e-dieline.html" title="" tabindex="-1" scrolling="no"></iframe></a>
+      <div>
+        <h2>E. Dieline</h2>
+        <p>Private label as packaging. The hero photo is cut to a stand-up pouch with crop marks and cut lines, certifications become colour swatches, and the facility photos sit on a proof sheet.</p>
+        <ul class="facts">
+          <li><span>Colour</span><span class="swatches" aria-label="Teal, blue ink, coral-pink"><i style="background:#1E5A66"></i><i style="background:#1C2B3A"></i><i style="background:#F2B3A6"></i></span></li>
+          <li><span>Type</span><span>Bricolage Grotesque, Familjen Grotesk</span></li>
+          <li><span>Feel</span><span>Graphic, cool and fresh</span></li>
+        </ul>
+        <a class="open" href="mockups/e-dieline.html">Open full page</a>
+      </div>
+    </li>
+  </ul>
+
+  <footer>
+    Fonts load from Google Fonts, so open these pages online. Each page keeps its colours and fonts in one block at the top of its file, so a palette change is a small edit.
+  </footer>
+</main>
+
+<script>
+  // Scale each 1440px-wide preview frame to fit its box
+  var boxes=document.querySelectorAll('.preview');
+  function fit(){boxes.forEach(function(b){var f=b.firstElementChild;f.style.transform='scale('+(b.clientWidth/1440)+')'})}
+  new ResizeObserver(fit).observe(document.body);
+  fit();
+</script>
+</body>
+</html>
